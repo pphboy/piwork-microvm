@@ -1,6 +1,6 @@
 # Piwork MicroVM
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Platforms](https://img.shields.io/badge/platforms-Linux%20x86--64%20%7C%20Windows%2011%20x86--64-blue) [![Upstream Piwork](https://img.shields.io/badge/upstream%20Piwork-0.0.20-informational)](build.lock.json)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Platforms](https://img.shields.io/badge/platforms-Linux%20x86--64%20%7C%20Windows%2011%20x86--64-blue) [![Upstream Piwork](https://img.shields.io/badge/upstream%20Piwork-0.0.21-informational)](build.lock.json)
 
 [简体中文](README.zh-CN.md)
 
@@ -85,8 +85,8 @@ Core API: http://127.0.0.1:17871
 ```
 
 The access address is opened in a browser unless `--no-open` is given; on Linux this only
-happens when `DISPLAY` or `WAYLAND_DISPLAY` is set. Original Piwork 0.0.20 creates the first
-administrator directly in the browser, after which normal login and QuickStart apply.
+happens when `DISPLAY` or `WAYLAND_DISPLAY` is set. Piwork opens first-time model setup
+for a fresh installation and reuses the saved settings on later starts.
 
 ## Desktop launcher (GUI)
 
@@ -113,8 +113,7 @@ Double-click `piwork-microvm-gui` (`piwork-microvm-gui.exe` on Windows). The fir
 English regardless of the OS language, uses the platform default data root and offers an
 optional native "Change" directory action. Click
 "Start Piwork" once; the launcher shows the real phase, and "Open Piwork" becomes available
-only after this VM's `/healthz` returns HTTP 200. The original Piwork page still owns first-run
-administrator creation, model/API key and Runtime configuration.
+only after this VM's `/healthz` returns HTTP 200. Piwork handles first-time model setup and Runtime configuration in the browser.
 
 The window header and system window icon use the bundled Piwork logo. On Windows the EXE,
 taskbar and Alt+Tab use the same logo. Linux supplies the window icon to the desktop;
@@ -171,18 +170,19 @@ Only two Host ports are forwarded, and every Host listener is bound to `127.0.0.
 
 | Option | Host default | Guest port | Purpose |
 | --- | --- | --- | --- |
-| `--port` | 17891 | selected `--port` | Browser UI, login, administration, QuickStart and Service Proxy |
+| `--port` | 17891 | selected `--port` | Browser workspace, Core Settings, model setup and Service Proxy |
 | `--core-port` | 17871 | selected `--core-port` | Core API for CLI/backend clients |
 
-Guest listeners, QEMU targets and internal Core clients follow the selected UI/Core ports;
-no reverse proxy or relaxed Host/Origin/CSRF check is added. The browser origin follows `--port`, and HTTP port 80 omits `:80`. A port conflict fails with
+Guest listeners, QEMU targets and internal Core clients use the selected ports. The Guest
+relays the two QEMU connections to the corresponding Core loopback listeners. Piwork applies its
+Host, Origin and CSRF checks to the original HTTP request. The browser origin follows `--port`, and HTTP port 80 omits `:80`. A port conflict fails with
 an explicit error naming the occupied address, without stopping other programs. Services are
 reached through the upstream UI's same-origin `/services/` path; the launcher itself only
 forwards the two ports above. The old 64-port pool is neither reserved nor forwarded.
 
 To run Windows and Linux instances concurrently, use independent installations and different
 UI/Core ports. A single data disk always has only one VM writer. After changing the port of
-the same stopped installation, sign in again and reopen Services.
+the same stopped installation, open Piwork and its Services from the new browser address.
 
 ## Installation data and persistence
 
@@ -251,7 +251,7 @@ only.
 with `sensitive diagnostic omitted`, on both the QEMU and the Guest Piwork output paths. API
 keys, passwords and tokens are therefore kept out of ordinary logs.
 
-For a running Guest, open Piwork and sign in as administrator. In the Desktop account menu,
+For a running Guest, open Piwork. In the Desktop account menu,
 choose its single **Export logs** action. Wait for collection/packing, then save the browser ZIP
 download on Host. Open `manifest.json` to check Core and your Work/Service sources and any gaps;
 a partial archive does not prove all history was retained. Download started does not prove it
@@ -334,7 +334,7 @@ offline; users do not need Host Docker or network access.
 | `source-refresh` | Source mode only: re-resolve the official default-branch HEAD and rewrite `build.lock.json` | network, git |
 | `source-check` | Verify the existing clean, locked checkout without fetching | - |
 | `piwork` | Prepare the locked input (official import by default) | Docker, Go 1.25.5, network |
-| `piwork-lock` | Explicitly replace the official release input; requires `TAG`, for example `TAG=v0.0.20` | network, git |
+| `piwork-lock` | Explicitly replace the official release input; requires `TAG`, for example `TAG=v0.0.21` | network, git |
 | `piwork-check` | Verify the prepared official input and its output digests without writing or fetching | Python 3 |
 | `piwork-source` | Explicitly compile the locked commit instead of importing the official release | Docker, Go 1.25.5 |
 | `kernel` | Build the Guest kernel | Docker |
@@ -361,7 +361,7 @@ payload/trailer format is unchanged.
 ```sh
 make piwork                                    # import the locked official release
 make piwork-check                              # read-only verification of that import
-make piwork-lock TAG=v0.0.20                   # explicit release-input update (network)
+make piwork-lock TAG=v0.0.21                   # explicit release-input update (network)
 make piwork-source                             # explicit source compile of the locked commit
 make guest PIWORK_SOURCE=/home/p/Projects/piwork  # assemble the Guest once
 make source-check                              # verify the clean, locked checkout (source mode)
@@ -413,9 +413,9 @@ invalidate old GUI body records: rebuild the body before packaging it again.
 
 [`build.lock.json`](build.lock.json) is the source of truth. `piwork.inputMode` selects
 `official-release` (current) or `source`; a lock without the field is a source lock. The
-current lock pins `https://github.com/pphboy/piwork.git`, release tag `v0.0.20`, the actual
-build commit `bc8bbae0701c311856228999281d9b6523805ca2` and the separate publication commit
-`f2f03e73df73e1b2ceae25a08ab1deb310ce7743`. It also records the four asset sizes/SHA256,
+current lock pins `https://github.com/pphboy/piwork.git`, release tag `v0.0.21`, the actual
+build commit `1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44` and the separate publication commit
+`8fd41357eac288eff9edbc6f0f4ac0977399e25f`. It also records the four asset sizes/SHA256,
 program and UI identity, and the three production image digests. `piwork.commit` is always
 the actual build commit, never the publication commit. In the current native-v2 metadata,
 program identities/digests come from `nativePrograms`, full image identities come from the
@@ -424,7 +424,7 @@ The original downloaded metadata and executable bytes remain unchanged.
 
 Normal builds consume the lock and never follow `main`, a moving tag or `latest`. In source
 mode they use the full locked commit at `dist/source/<commit>/piwork` and reject modified
-inputs. The bundled upstream version is `0.0.20` (an upstream Preview), independent of the
+inputs. The bundled upstream version is `0.0.21` (an upstream Preview), independent of the
 wrapper version.
 
 ### Local source and reproducibility
@@ -450,10 +450,10 @@ requires booting the VM.
 
 Releases are published on GitHub and cut from a tagged commit. Piwork MicroVM has its own
 version, independent of the upstream Piwork version it bundles; the annotated git tag is the
-source of truth, and `--version` reports both. Wrapper 0.2.8 bundles Piwork 0.0.20 **Preview**.
+source of truth, and `--version` reports both. Wrapper 0.2.9 bundles Piwork 0.0.21 **Preview**.
 The earlier wrapper v0.2.1 / Piwork 0.0.11 plan remains an unpublished draft;
 its tag and frozen plan are preserved. Use the current release manifest for platform-specific
-verification; acceptance for older locked inputs does not verify the 0.0.20 input.
+verification; acceptance for older locked inputs does not verify the 0.0.21 input.
 
 | Asset | Contents |
 | --- | --- |
@@ -471,10 +471,10 @@ The GUI needs a native body: build it on native Windows with
 for the Windows one. The Windows body writes its build record, and packaging refuses a body
 whose version, platform, entry or locked inputs do not match.
 
-`make release VERSION=0.2.8` runs the gate, tests, Linux builds, the four-artifact checks,
-manifest and notes, then freezes a version plan under `dist/release-plans/v0.2.8/` and stops.
+`make release VERSION=0.2.9` runs the gate, tests, Linux builds, the four-artifact checks,
+manifest and notes, then freezes a version plan under `dist/release-plans/v0.2.9/` and stops.
 It never tags, pushes or publishes, and no container image is pushed to a registry.
-`make release-publish VERSION=0.2.8` is the separate remote step: it verifies the frozen plan
+`make release-publish VERSION=0.2.9` is the separate remote step: it verifies the frozen plan
 and local bytes, creates or reuses the annotated tag, creates a draft, uploads missing assets,
 checks every remote size and SHA256, and only then makes the release public.
 
@@ -485,7 +485,7 @@ asset with different content, or an already public release with different conten
 rather than overwritten. Upload retries are per file; GitHub offers no in-file resume. The four
 full artifacts still dominate transfer time.
 
-`make release-publish-dry-run VERSION=0.2.8` prints the frozen tag and asset list without
+`make release-publish-dry-run VERSION=0.2.9` prints the frozen tag and asset list without
 creating a tag or touching the remote.
 
 Verification is recorded against the **locked inputs**, not against the downloaded bytes: the

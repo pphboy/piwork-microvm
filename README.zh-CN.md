@@ -1,6 +1,6 @@
 # Piwork MicroVM
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Platforms](https://img.shields.io/badge/platforms-Linux%20x86--64%20%7C%20Windows%2011%20x86--64-blue) [![Upstream Piwork](https://img.shields.io/badge/upstream%20Piwork-0.0.20-informational)](build.lock.json)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Platforms](https://img.shields.io/badge/platforms-Linux%20x86--64%20%7C%20Windows%2011%20x86--64-blue) [![Upstream Piwork](https://img.shields.io/badge/upstream%20Piwork-0.0.21-informational)](build.lock.json)
 
 [English](README.md)
 
@@ -80,7 +80,7 @@ Core API: http://127.0.0.1:17871
 ```
 
 除 `--no-open` 外，程序会自动打开访问地址；在 Linux 上仅在设置了 `DISPLAY` 或 `WAYLAND_DISPLAY`
-时才会打开。原版 Piwork 0.0.20 直接在浏览器创建首位管理员，随后正常登录并完成 QuickStart。
+时才会打开。空安装会直接进入首次模型设置，后续启动复用已保存配置。
 
 ## 桌面入口（GUI）
 
@@ -103,8 +103,7 @@ Core API: http://127.0.0.1:17871
 双击 `piwork-microvm-gui`（Windows 为 `piwork-microvm-gui.exe`）。首次界面固定英文，
 不随系统语言自动变中文，使用平台默认数据根，可通过原生「Change」选择目录。更多菜单选择
 「简体中文」后，以下操作名按中文显示。点击一次「启动 Piwork」，界面显示真实阶段；只有本次 VM 的 `/healthz`
-返回 HTTP 200 后，「打开 Piwork」才可用。管理员创建、模型/API Key 与 Runtime 配置仍由原版 Piwork
-页面负责。
+返回 HTTP 200 后，「打开 Piwork」才可用。首次模型设置和运行环境配置在 Piwork 网页内完成。
 
 窗口标题栏和系统窗口图标使用内嵌的 Piwork Logo。Windows 的 EXE、任务栏和 Alt+Tab
 使用同一图标；Linux 向桌面环境提供窗口图标，部分桌面（尤其 Wayland 会话）需要注册
@@ -153,16 +152,16 @@ Launcher 不自动安装快捷方式或桌面入口。
 
 | 参数 | Host 默认端口 | Guest 端口 | 用途 |
 | --- | --- | --- | --- |
-| `--port` | 17891 | 所选 `--port` | UI、登录、管理、QuickStart 和 Service Proxy |
+| `--port` | 17891 | 所选 `--port` | 浏览器工作台、Core 设置、模型首设和 Service Proxy |
 | `--core-port` | 17871 | 所选 `--core-port` | 供 CLI/backend 使用的 Core API |
 
 Guest 监听、QEMU 目标和内部 Core 客户端随所选 UI/Core 端口联动；
-不增加反向代理，不放宽 Host/Origin/CSRF。浏览器 origin 跟随 `--port`，HTTP 80 端口的 origin 不带 `:80`。端口冲突会明确报错并指明被占用的
+Guest 将两条 QEMU 连接转发到 Core 对应的回环端口。Piwork 对原始 HTTP 请求执行 Host、Origin 和 CSRF 校验。浏览器 origin 跟随 `--port`，HTTP 80 端口的 origin 不带 `:80`。端口冲突会明确报错并指明被占用的
 地址，且不结束其他程序。Service 通过上游 UI 同源 `/services/` 路径访问；启动器本身只转发上表两个
 端口。旧的 64 端口池既不预占也不转发。
 
 同时运行 Windows 与 Linux 版时，各自使用独立安装目录和不同的 UI/Core 端口。同一数据盘始终只允许
-一个 VM 写入。对同一个已停止的安装换端口后，请重新登录并打开 Service。
+一个 VM 写入。对同一个已停止的安装换端口后，从新的浏览器地址打开 Piwork 和 Service。
 
 ## 安装数据与持久化
 
@@ -224,7 +223,7 @@ Service 声明的持久数据都在这里。RootFS 只读并使用临时 overlay
 `api_key`、`apikey`、`password`、`token` 或 `credential` 的行替换为 `sensitive diagnostic omitted`，
 在 QEMU 与 Guest Piwork 两条输出路径上都生效。因此 API Key、密码和 Token 不会出现在普通日志中。
 
-Guest 正常运行时，打开 Piwork 并以管理员登录，从 Desktop 账户菜单唯一的 `Export logs`
+Guest 正常运行时，打开 Piwork，从 Desktop 账户菜单的 `Export logs`
 入口收集并打包日志，再把浏览器下载的 ZIP 保存到 Host。打开 `manifest.json` 核对 Core、自己的
 Work/Service 来源和缺口；部分结果不代表保留了全部历史，开始下载也不代表已经保存。
 这类业务故障包与 Launcher 运行日志不同。
@@ -291,7 +290,7 @@ Guest 归档。最终产物离线加载这些镜像，用户无需 Host Docker �
 | `source-refresh` | 仅源码模式：重新解析官方默认分支 HEAD 并重写 `build.lock.json` | 网络、git |
 | `source-check` | 检查既有的干净固定副本，不拉取 | - |
 | `piwork` | 准备锁定输入（默认导入官方发行制品） | Docker、Go 1.25.5、网络 |
-| `piwork-lock` | 显式替换官方发行输入；需 `TAG`，例如 `TAG=v0.0.20` | 网络、git |
+| `piwork-lock` | 显式替换官方发行输入；需 `TAG`，例如 `TAG=v0.0.21` | 网络、git |
 | `piwork-check` | 只读校验已准备输入及其输出摘要，不写入、不拉取 | Python 3 |
 | `piwork-source` | 显式编译锁定提交，而不是导入官方发行制品 | Docker、Go 1.25.5 |
 | `kernel` | 构建 Guest 内核 | Docker |
@@ -316,7 +315,7 @@ Kernel、QEMU 与 Guest 组装在 `dist/build-current/` 写入组件记录：仅
 ```sh
 make piwork                                    # 导入锁定官方发行制品
 make piwork-check                              # 只读校验该导入
-make piwork-lock TAG=v0.0.20                   # 显式更新发行输入（联网）
+make piwork-lock TAG=v0.0.21                   # 显式更新发行输入（联网）
 make piwork-source                             # 显式编译锁定提交
 make guest PIWORK_SOURCE=/home/p/Projects/piwork  # 统一组装 Guest 一次
 make source-check                              # 检查独立干净锁定副本（源码模式）
@@ -364,16 +363,16 @@ Linux 时，原生主体脚本负责 Windows 部分，最终 EXE 仍内含全部
 
 [`build.lock.json`](build.lock.json) 是唯一事实来源。`piwork.inputMode` 选择
 `official-release`（当前）或 `source`；缺少该字段的锁按源码锁处理。当前锁固定
-`https://github.com/pphboy/piwork.git`、发行标签 `v0.0.20`、实际构建提交
-`bc8bbae0701c311856228999281d9b6523805ca2` 和独立的发布提交
-`f2f03e73df73e1b2ceae25a08ab1deb310ce7743`，并记录四个资产的大小/SHA256、程序与 UI 身份、
+`https://github.com/pphboy/piwork.git`、发行标签 `v0.0.21`、实际构建提交
+`1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44` 和独立的发布提交
+`8fd41357eac288eff9edbc6f0f4ac0977399e25f`，并记录四个资产的大小/SHA256、程序与 UI 身份、
 以及三个生产镜像摘要。`piwork.commit` 始终是实际构建提交，绝不是发布提交。
 当前 native-v2 元数据从 `nativePrograms` 取得程序身份与摘要、从发行清单取得完整镜像
 身份，并独立解析官方 Git 标签取得发布提交；下载的原始元数据和可执行字节保持不变。
 
 普通构建只消费锁，不跟随 `main`、可变标签或 `latest`。源码模式使用
 `dist/source/<commit>/piwork` 中固定的完整提交，修改过的输入会被拒绝。内置上游版本为
-`0.0.20`（上游 Preview），与包装层版本相互独立。
+`0.0.21`（上游 Preview），与包装层版本相互独立。
 
 ### 本地源码与可重现性
 
@@ -395,9 +394,9 @@ registry 推送。
 
 发布在 GitHub 上进行，且只从打过 tag 的提交切出。Piwork MicroVM 有自己的版本号，独立于它
 打包的上游 Piwork 版本；annotated git tag 是事实来源，`--version` 同时报出两者。
-包装层 0.2.8 使用 Piwork 0.0.20 **Preview**。先前包装层 v0.2.1 / Piwork 0.0.11
+包装层 0.2.9 使用 Piwork 0.0.21 **Preview**。先前包装层 v0.2.1 / Piwork 0.0.11
 计划仍是未公开草稿，其标签和冻结计划保持不变。各平台验证状态见本版发行清单；
-旧锁定输入的验收不代表 0.0.20 输入已通过对应验证。
+旧锁定输入的验收不代表 0.0.21 输入已通过对应验证。
 
 | 资产 | 内容 |
 | --- | --- |
@@ -414,9 +413,9 @@ GUI 主体必须在原生 Windows 上用 `scripts/gui-build-windows.ps1` 构建�
 不能替代 Windows GUI。Windows 主体会写入构建记录，封装会拒绝版本、平台、入口或锁定输入
 不匹配的主体。
 
-`make release VERSION=0.2.8` 执行门槛、测试、Linux 构建、四产物检查、清单与说明，随后在
-`dist/release-plans/v0.2.8/` 冻结版本计划并停止。它绝不打 tag、不推送、不发布，也不向任何
-registry 推送容器镜像。`make release-publish VERSION=0.2.8` 是独立的远端步骤：校验冻结计划
+`make release VERSION=0.2.9` 执行门槛、测试、Linux 构建、四产物检查、清单与说明，随后在
+`dist/release-plans/v0.2.9/` 冻结版本计划并停止。它绝不打 tag、不推送、不发布，也不向任何
+registry 推送容器镜像。`make release-publish VERSION=0.2.9` 是独立的远端步骤：校验冻结计划
 与本地字节，创建或复用 annotated tag，建立草稿，上传缺失资产，核对每个远端文件的大小与
 SHA256，全部完成后才公开。
 
@@ -425,7 +424,7 @@ SHA256，全部完成后才公开。
 或已公开版本内容不同时，均明确拒绝而不是覆盖。上传按文件重试；GitHub 不提供文件内断点续传。
 四个完整产物仍占主要传输时间。
 
-`make release-publish-dry-run VERSION=0.2.8` 只打印冻结的 tag 与资产列表，不创建 tag、不写远端。
+`make release-publish-dry-run VERSION=0.2.9` 只打印冻结的 tag 与资产列表，不创建 tag、不写远端。
 
 验收记录以**锁定输入**为基准，而不是下载到的字节：Guest ext4 rootfs 每次构建都重新生成
 UUID，因此同一组输入构建两次，产物仍然不同。清单携带完整输入指纹，并分别列出 `build`、
