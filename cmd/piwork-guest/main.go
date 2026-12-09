@@ -1,4 +1,4 @@
-// piwork-guest is a small init-system helper, not a network daemon.
+// piwork-guest prepares the Guest and supervises Piwork Core.
 package main
 
 import (
@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -124,8 +125,6 @@ func serve() error {
 	if err != nil {
 		return err
 	}
-	// SLIRP reaches the Guest NIC rather than Guest loopback. Only QEMU's two
-	// explicit Host loopback forwards expose these listeners outside the VM.
 	cmd := exec.Command("/usr/local/bin/piwork-core", args...)
 	pipe, err := cmd.StdoutPipe()
 	if err != nil {
@@ -148,6 +147,8 @@ func serve() error {
 	}()
 	scanner := bufio.NewScanner(pipe)
 	scanner.Buffer(make([]byte, 4096), 1<<20)
+	var forwardingError error
+	webAvailable := false
 	for scanner.Scan() {
 		line := scanner.Text()
 		lower := strings.ToLower(line)
@@ -156,12 +157,32 @@ func serve() error {
 			continue
 		}
 		fmt.Println(line)
-		if strings.Contains(line, `"event":"app.listening"`) {
+		if !webAvailable && forwardingError == nil && strings.Contains(line, `"event":"app.listening"`) {
+			var listening struct{ Event, URL string }
+			if err := json.Unmarshal([]byte(line), &listening); err != nil || listening.Event != "app.listening" {
+				continue
+			}
+			origin, err := url.Parse(listening.URL)
+			// Legacy Core already listens on the Guest NIC. Private Core
+			// needs a TCP relay between that NIC and its loopback listeners.
+			if err == nil && origin.Hostname() == "127.0.0.1" {
+				closeForwarding, err := startHostForwarding(args[1], args[3])
+				if err != nil {
+					forwardingError = err
+					_ = cmd.Process.Signal(syscall.SIGTERM)
+					continue
+				}
+				defer closeForwarding()
+			}
+			webAvailable = true
 			phase("web-available", nil)
 		}
 	}
 	err = cmd.Wait()
 	close(done)
+	if forwardingError != nil {
+		return forwardingError
+	}
 	if err != nil {
 		return errors.New("Piwork exited without confirmed clean shutdown")
 	}
