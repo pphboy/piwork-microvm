@@ -2,95 +2,92 @@
   "version": 1,
   "piwork": {
     "url": "https://github.com/pphboy/piwork.git",
-    "commit": "bc8bbae0701c311856228999281d9b6523805ca2",
+    "commit": "1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44",
     "branch": "main",
-    "resolvedAt": "2026-11-24T02:11:23.052075+00:00",
+    "resolvedAt": "2026-12-09T02:49:01.910974+00:00",
     "inputMode": "official-release",
     "release": {
-      "tag": "v0.0.20",
-      "version": "0.0.20",
+      "tag": "v0.0.21",
+      "version": "0.0.21",
       "prerelease": true,
-      "releaseCommit": "f2f03e73df73e1b2ceae25a08ab1deb310ce7743",
-      "tagCommit": "f2f03e73df73e1b2ceae25a08ab1deb310ce7743",
-      "resolvedAt": "2026-11-24T02:11:23.052075+00:00",
+      "releaseCommit": "8fd41357eac288eff9edbc6f0f4ac0977399e25f",
+      "tagCommit": "8fd41357eac288eff9edbc6f0f4ac0977399e25f",
+      "resolvedAt": "2026-12-09T02:49:01.910974+00:00",
       "assets": {
         "archive": {
-          "name": "piwork-linux-amd64-0.0.20.tar.gz",
-          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.20/piwork-linux-amd64-0.0.20.tar.gz",
-          "size": 28205029,
-          "sha256": "24975dca31d05c87275b5cf4b80832f3d19e9a4167d2445e2a2621ad43c84950"
+          "name": "piwork-linux-amd64-0.0.21.tar.gz",
+          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.21/piwork-linux-amd64-0.0.21.tar.gz",
+          "size": 28519568,
+          "sha256": "3e8ef8dbfab5aa2741b0b29981fabd6291015e6895bdbc4ba2090603c528c9fa"
         },
         "releaseBuild": {
           "name": "release-build.json",
-          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.20/release-build.json",
-          "size": 2447,
-          "sha256": "5058a3969862439566d7ccaa858dd587ceabb88a0e233c1c969de7c613f92b54"
+          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.21/release-build.json",
+          "size": 2174,
+          "sha256": "66244bf13c685c22dab0c8e196542fba3c59da67014fc6dcb910c0e057b41923"
         },
         "releaseManifest": {
           "name": "release-manifest.json",
-          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.20/release-manifest.json",
-          "size": 4092,
-          "sha256": "bf7e1cb25372bbd3c29b5adbc97e2fd883bca0bc7cad8b4284d33fc06d7cc6f4"
+          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.21/release-manifest.json",
+          "size": 4005,
+          "sha256": "d54cf03a78e129e14c309ba1edf9a4fc0d60c7a2345898f16add8079353ec055"
         },
         "sha256sums": {
           "name": "SHA256SUMS",
-          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.20/SHA256SUMS",
+          "url": "https://github.com/pphboy/piwork/releases/download/v0.0.21/SHA256SUMS",
           "size": 1598,
-          "sha256": "bb6b6e33661d3eeacc692369dc891efb5e2c8ada4b1ca4f2391af3f3cf72eb91"
+          "sha256": "42b351ea359f3ba7f9953f511641ea907fa4c3532f8a90311e0702a94f4ee0b4"
         }
       },
       "metadata": {
-        "releaseId": "0.0.20-bc8bbae0701c-fa86f23cd606",
-        "releaseVersion": "0.0.20",
-        "sourceCommit": "bc8bbae0701c311856228999281d9b6523805ca2",
-        "publicationCommit": "f2f03e73df73e1b2ceae25a08ab1deb310ce7743",
-        "sourceInputHash": "fa86f23cd6066407b5120f3f522f051c389f3d78ce5042b69ffd928c13ceec49",
-        "desktopUIHash": "f0c568d3c70ebf774cfab4359a445b5c779ea7548c2cb2396656181f254a9ca3",
-        "consoleUIHash": "edcef116a17df9187c68738ed045192ada25212efa7b4d78c4473089568f5df1",
+        "releaseId": "0.0.21-1e8865b2cc75-503b64e244d9",
+        "releaseVersion": "0.0.21",
+        "sourceCommit": "1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44",
+        "publicationCommit": "8fd41357eac288eff9edbc6f0f4ac0977399e25f",
+        "sourceInputHash": "503b64e244d90ab3ac1f9750c9860ed2f54a497dcea204ba4df38682fc7fca14",
+        "desktopUIHash": "46d02cc68531945a60b399459b7689c0327225e9715f14ec829938101e767768",
         "sourceModified": false,
         "programs": [
           {
             "program": "piwork-core",
-            "version": "0.0.20",
-            "commit": "bc8bbae0701c311856228999281d9b6523805ca2",
+            "version": "0.0.21",
+            "commit": "1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44",
             "modified": false,
             "goVersion": "go1.25.5",
             "os": "linux",
             "architecture": "amd64",
-            "desktopUIHash": "f0c568d3c70ebf774cfab4359a445b5c779ea7548c2cb2396656181f254a9ca3",
-            "consoleUIHash": "edcef116a17df9187c68738ed045192ada25212efa7b4d78c4473089568f5df1"
+            "desktopUIHash": "46d02cc68531945a60b399459b7689c0327225e9715f14ec829938101e767768"
           },
           {
             "program": "piwork-cli",
-            "version": "0.0.20",
-            "commit": "bc8bbae0701c311856228999281d9b6523805ca2",
+            "version": "0.0.21",
+            "commit": "1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44",
             "modified": false,
             "goVersion": "go1.25.5",
             "os": "linux",
             "architecture": "amd64",
-            "desktopUIHash": "f0c568d3c70ebf774cfab4359a445b5c779ea7548c2cb2396656181f254a9ca3",
-            "consoleUIHash": "edcef116a17df9187c68738ed045192ada25212efa7b4d78c4473089568f5df1"
+            "desktopUIHash": "46d02cc68531945a60b399459b7689c0327225e9715f14ec829938101e767768"
           }
         ],
         "programSHA256": {
-          "piwork-core": "17878ec94c0f60fc33ae28ed2160f5da07c1e545e35cc8a2d0305ee0c3ea6272",
-          "piwork-cli": "51dfec9900cebab8bdb2adf9869e68015e7dffff26808dd3d39f9f95de1e9ed7"
+          "piwork-core": "799b74534ea9365cdab303fe2d319a1594e65430cb7ffa9902db5a27f57e3c2d",
+          "piwork-cli": "2e54c8b78f62a03fc13d5deb23dbaf0bbaea555bf3f845adc8365938663f126f"
         },
         "metadataFormat": "native-v2",
         "publicationCommitBasis": "official-git-tag"
       },
       "images": {
         "core": {
-          "reference": "docker.io/pphboy/piwork-core:0.0.20-bc8bbae0701c-fa86f23cd606",
-          "imageId": "sha256:5b8eecf9485154f3a74452b76f69a59e193fa06995a13b05565f3e9657c4dbad",
+          "reference": "docker.io/pphboy/piwork-core:0.0.21-1e8865b2cc75-503b64e244d9",
+          "imageId": "sha256:be268bf76bba81757cf31b497fb928fb557ef87ab94c8aac447d03b74881a9be",
           "platform": "linux/amd64",
           "protocolLabels": {},
-          "digest": "sha256:ed12b048c4b142ddd15f0b5b94e6c119c510b0bf8189b57c7c179d6c8f00b435",
-          "digestReference": "docker.io/pphboy/piwork-core@sha256:ed12b048c4b142ddd15f0b5b94e6c119c510b0bf8189b57c7c179d6c8f00b435"
+          "digest": "sha256:9aa325051caf4fcbc7e7283a9489112aa6898f682dc7e95158bbbb05bdf2c79e",
+          "digestReference": "docker.io/pphboy/piwork-core@sha256:9aa325051caf4fcbc7e7283a9489112aa6898f682dc7e95158bbbb05bdf2c79e"
         },
         "agent": {
-          "reference": "docker.io/pphboy/piwork-agentd:0.0.20-bc8bbae0701c-fa86f23cd606",
-          "imageId": "sha256:c5f9baf76cc6c97fdda9d7b655cb18c7134a0e90a40c45e3cfc74e24358cac72",
+          "reference": "docker.io/pphboy/piwork-agentd:0.0.21-1e8865b2cc75-503b64e244d9",
+          "imageId": "sha256:023a5d14b3b8f505f078ab40b4f68dc66cee69c2128ce75a131f21f7a0beba69",
           "platform": "linux/amd64",
           "protocolLabels": {
             "io.piwork.agent.protocol": "v2",
@@ -100,32 +97,32 @@
             "io.piwork.run-model.contract": "1",
             "io.piwork.work-feedback.contract": "1"
           },
-          "digest": "sha256:85bdc67efe44aeab70c2d93a866f2113516e898e031c28d80bc77804a7c0714d",
-          "digestReference": "docker.io/pphboy/piwork-agentd@sha256:85bdc67efe44aeab70c2d93a866f2113516e898e031c28d80bc77804a7c0714d"
+          "digest": "sha256:33ea62501a5b690240d44a21568982a15541c36e9a67db50815c635ed0d7c4bc",
+          "digestReference": "docker.io/pphboy/piwork-agentd@sha256:33ea62501a5b690240d44a21568982a15541c36e9a67db50815c635ed0d7c4bc"
         },
         "fileHelper": {
-          "reference": "docker.io/pphboy/piwork-file-helper:0.0.20-bc8bbae0701c-fa86f23cd606",
-          "imageId": "sha256:10bd438411f03f61392c77d209facbed49aa11dfb2147c26585b0464f215d816",
+          "reference": "docker.io/pphboy/piwork-file-helper:0.0.21-1e8865b2cc75-503b64e244d9",
+          "imageId": "sha256:3236652426a7e57a106ddec4b5693a6c04f3fa91a0dee57893f1a0b632748980",
           "platform": "linux/amd64",
           "protocolLabels": {
             "piwork.file_protocol": "1"
           },
-          "digest": "sha256:54fb5efcd3a91ff6232d82cec24059cc49520433ad65b2c99ebd002e79c32b0e",
-          "digestReference": "docker.io/pphboy/piwork-file-helper@sha256:54fb5efcd3a91ff6232d82cec24059cc49520433ad65b2c99ebd002e79c32b0e"
+          "digest": "sha256:a256f5e17b4c2a486f584e2ad9f667f15ea96938d4ab532d6145f4f63ef252cd",
+          "digestReference": "docker.io/pphboy/piwork-file-helper@sha256:a256f5e17b4c2a486f584e2ad9f667f15ea96938d4ab532d6145f4f63ef252cd"
         },
         "snapshotHelper": {
-          "reference": "docker.io/pphboy/piwork-snapshot-helper:0.0.20-bc8bbae0701c-fa86f23cd606",
-          "imageId": "sha256:3131cce3ea93d874d05a15ae5cd6acf4c0b3292e9f273fc30882bd900a49db6d",
+          "reference": "docker.io/pphboy/piwork-snapshot-helper:0.0.21-1e8865b2cc75-503b64e244d9",
+          "imageId": "sha256:a306b8bd82da204e8b54a331c9ba74af93c5aa0cd3d6dbb249d137c326d49642",
           "platform": "linux/amd64",
           "protocolLabels": {
             "piwork.snapshot_protocol": "1"
           },
-          "digest": "sha256:ba1dce30bf9d61086a53fa272141b199b219e2ab0db93521af87ff1e06c1b6c2",
-          "digestReference": "docker.io/pphboy/piwork-snapshot-helper@sha256:ba1dce30bf9d61086a53fa272141b199b219e2ab0db93521af87ff1e06c1b6c2"
+          "digest": "sha256:6583424c974c9dc498bc1a1f37a74564b2bac5cb1edf6a3acf36e4b708582eb0",
+          "digestReference": "docker.io/pphboy/piwork-snapshot-helper@sha256:6583424c974c9dc498bc1a1f37a74564b2bac5cb1edf6a3acf36e4b708582eb0"
         },
         "packageHelper": {
-          "reference": "docker.io/pphboy/piwork-agentd:0.0.20-bc8bbae0701c-fa86f23cd606",
-          "imageId": "sha256:c5f9baf76cc6c97fdda9d7b655cb18c7134a0e90a40c45e3cfc74e24358cac72",
+          "reference": "docker.io/pphboy/piwork-agentd:0.0.21-1e8865b2cc75-503b64e244d9",
+          "imageId": "sha256:023a5d14b3b8f505f078ab40b4f68dc66cee69c2128ce75a131f21f7a0beba69",
           "platform": "linux/amd64",
           "protocolLabels": {
             "io.piwork.agent.protocol": "v2",
@@ -135,8 +132,8 @@
             "io.piwork.run-model.contract": "1",
             "io.piwork.work-feedback.contract": "1"
           },
-          "digest": "sha256:85bdc67efe44aeab70c2d93a866f2113516e898e031c28d80bc77804a7c0714d",
-          "digestReference": "docker.io/pphboy/piwork-agentd@sha256:85bdc67efe44aeab70c2d93a866f2113516e898e031c28d80bc77804a7c0714d"
+          "digest": "sha256:33ea62501a5b690240d44a21568982a15541c36e9a67db50815c635ed0d7c4bc",
+          "digestReference": "docker.io/pphboy/piwork-agentd@sha256:33ea62501a5b690240d44a21568982a15541c36e9a67db50815c635ed0d7c4bc"
         }
       }
     }
