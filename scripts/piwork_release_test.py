@@ -157,6 +157,31 @@ class LockBuildTest(unittest.TestCase):
         self.assertEqual(release['metadata']['programSHA256']['piwork-cli'], digest(ARCHIVE))
         self.assertEqual(release['images']['agent'], release['images']['packageHelper'])
 
+    def test_private_desktop_locks_desktop_hash_without_console(self):
+        lock, context = self.native_fixture()
+        for key in ('build', 'manifest'):
+            context[key]['core'] = {'format': 'piwork-go-core', 'schemaVersion': 2}
+            del context[key]['consoleUIHash']
+        for record in context['build']['nativePrograms'].values():
+            del record['build']['consoleUIHash']
+        resync(context)
+        updated = piwork_release.build_official_lock(lock, TAG, context['api'], RELEASE_COMMIT,
+                                                      context['payloads'])
+        metadata = updated['piwork']['release']['metadata']
+        self.assertEqual(metadata['desktopUIHash'], 'e' * 64)
+        self.assertNotIn('consoleUIHash', metadata)
+        context['build']['nativePrograms']['piwork-core']['build']['consoleUIHash'] = 'f' * 64
+        resync(context)
+        with self.assertRaisesRegex(piwork_release.ReleaseError, 'must omit consoleUIHash'):
+            piwork_release.build_official_lock(lock, TAG, context['api'], RELEASE_COMMIT, context['payloads'])
+
+    def test_legacy_native_release_still_requires_console_hash(self):
+        lock, context = self.native_fixture()
+        del context['build']['consoleUIHash']
+        resync(context)
+        with self.assertRaisesRegex(piwork_release.ReleaseError, 'consoleUIHash is malformed'):
+            piwork_release.build_official_lock(lock, TAG, context['api'], RELEASE_COMMIT, context['payloads'])
+
     def test_native_v2_conflicting_reference_is_rejected(self):
         lock, context = self.native_fixture()
         context['build']['images']['agent'] = 'wrong:image'

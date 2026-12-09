@@ -184,7 +184,13 @@ def validate_release_metadata(release, tag, tag_commit, payloads, names):
     require(build.get('sourceModified') is False, 'release was built from a modified source tree')
     require(SHA256_RE.match(build.get('sourceInputHash', '')) is not None, 'sourceInputHash is malformed')
 
-    for field in ('desktopUIHash', 'consoleUIHash'):
+    private_desktop = native_v2 and manifest.get('core', {}).get('schemaVersion') == 2
+    if private_desktop:
+        require(build.get('core') == manifest['core'], 'Core schema identity differs between release records')
+        require('consoleUIHash' not in build and 'consoleUIHash' not in manifest,
+                'private Desktop release must omit consoleUIHash')
+    ui_fields = ('desktopUIHash',) if private_desktop else ('desktopUIHash', 'consoleUIHash')
+    for field in ui_fields:
         require(SHA256_RE.match(build.get(field, '')) is not None, field + ' is malformed')
 
     programs = {p.get('program'): p for p in build.get('programs', [])}
@@ -196,14 +202,16 @@ def validate_release_metadata(release, tag, tag_commit, payloads, names):
         require(program.get('modified') is False, name + ' is marked modified')
         require((program.get('os'), program.get('architecture')) == ('linux', 'amd64'),
                 name + ' is not a linux/amd64 program')
-        for field in ('desktopUIHash', 'consoleUIHash'):
+        if private_desktop:
+            require('consoleUIHash' not in program, name + ' must omit consoleUIHash')
+        for field in ui_fields:
             require(program.get(field) == build.get(field), name + ' ' + field + ' differs')
 
     require(manifest.get('releaseVersion') == version, 'release-manifest version differs from tag')
     require(manifest.get('releaseId') == release_id, 'release-manifest releaseId differs')
     require(manifest.get('sourceCommit') == source_commit, 'release-manifest sourceCommit differs')
     require(manifest.get('sourceInputHash') == build.get('sourceInputHash'), 'release-manifest input hash differs')
-    for field in ('desktopUIHash', 'consoleUIHash'):
+    for field in ui_fields:
         require(manifest.get(field) == build.get(field), 'release-manifest ' + field + ' differs')
     require(manifest.get('platform') == 'linux/amd64', 'release-manifest platform differs')
     require(manifest.get('state') == 'published', 'release-manifest is not published')
@@ -273,7 +281,8 @@ def build_official_lock(lock, tag, release, tag_commit, payloads, fetched_at=Non
             'publicationCommit': checked['build']['publicationCommit'],
             'sourceInputHash': checked['build']['sourceInputHash'],
             'desktopUIHash': checked['build']['desktopUIHash'],
-            'consoleUIHash': checked['build']['consoleUIHash'],
+            **({'consoleUIHash': checked['build']['consoleUIHash']}
+               if 'consoleUIHash' in checked['build'] else {}),
             'sourceModified': checked['build']['sourceModified'],
             'programs': checked['build']['programs'],
             'programSHA256': checked['programSHA256'],
@@ -501,9 +510,11 @@ def verify_package(root, release, runner=subprocess.run):
     for field, expected in (('sourceCommit', build_commit), ('releaseVersion', version),
                             ('sourceInputHash', meta['sourceInputHash']),
                             ('desktopUIHash', meta['desktopUIHash']),
-                            ('consoleUIHash', meta['consoleUIHash']),
+                            ('consoleUIHash', meta.get('consoleUIHash')),
                             ('releaseId', meta['releaseId'])):
         require(inputs.get(field) == expected, 'release-inputs %s differs' % field)
+    require(('consoleUIHash' in inputs) == ('consoleUIHash' in meta),
+            'release-inputs consoleUIHash presence differs')
     require(inputs.get('sourceModified') is False, 'release-inputs marks the source modified')
     require(inputs.get('platform') == 'linux/amd64', 'release-inputs platform differs')
     for role in ('core',) + DEVICE_IMAGES:
